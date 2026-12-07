@@ -222,7 +222,7 @@
         const montantEnvoye = montantVal.toLocaleString('fr-FR') + ' €';
         const originalText = submitBtn.textContent;
 
-        submitBtn.textContent = 'Connexion en cours…';
+        submitBtn.textContent = 'Envoi en cours…';
         submitBtn.classList.add('loading');
         submitBtn.disabled = true;
 
@@ -237,19 +237,10 @@
         }
         hidden.value = montantEnvoye;
 
-        // Envoi EmailJS
+        // Envoi EmailJS puis redirection
         emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
             .then(function () {
-                submitBtn.textContent = 'Connecté ✓';
-                submitBtn.classList.remove('loading');
-                setTimeout(function () {
-                    submitBtn.textContent = originalText;
-                    submitBtn.disabled = false;
-                    // Message de succès
-                    setHint(hintMontant, 'Connexion réussie — Montant : ' + montantEnvoye, false);
-                    hintMontant.style.color = 'var(--michel-success)';
-                    hintMontant.style.fontWeight = '600';
-                }, 1500);
+                window.location.href = 'confirmation.html';
             })
             .catch(function (err) {
                 submitBtn.textContent = originalText;
